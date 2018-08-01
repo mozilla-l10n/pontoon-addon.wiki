@@ -14,11 +14,3 @@ If you use Chrome, Chromium or some Chromium based browser (e.g. Vivaldi), you c
 
 ### Opera
 Opera supports installation from Chrome Web Store via [Install Chrome Extensions](https://addons.opera.com/extensions/details/install-chrome-extensions/) add-on, that enables you to install Pontoon Tools from Chrome Web Store the same way like in Chrome.
-
-## [How to use](https://github.com/MikkCZ/pontoon-tools#how-to-use)
-
-## Get involved
-Pontoon Tools add-on started as a personal project of @MikkCZ, but is dedicated to all Mozilla localizers. You are welcome to report bugs, request new features or even get [involved by code](Technical-Overview). [Read more...](https://github.com/MikkCZ/pontoon-tools#how-to-get-involved)
-
-## Data sources
-Pontoon Tools add-on uses various data to display notifications from Pontoon, or the correct l10n team information. [This page](Data) documents what data are needed for what features.
