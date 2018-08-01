@@ -17,8 +17,8 @@ Opera supports installation from Chrome Web Store via [Install Chrome Extensions
 
 ## [How to use](https://github.com/MikkCZ/pontoon-tools#how-to-use)
 
-## [Get involved](https://github.com/MikkCZ/pontoon-tools#how-to-get-involved)
-Pontoon Tools add-on started as a personal project of @MikkCZ, but is dedicated to all Mozilla localizers. You are welcome to report bugs, request new features or even get involved by code. [Read more...](https://github.com/MikkCZ/pontoon-tools#how-to-get-involved)
+## Get involved
+Pontoon Tools add-on started as a personal project of @MikkCZ, but is dedicated to all Mozilla localizers. You are welcome to report bugs, request new features or even get [involved by code](Technical-Overview). [Read more...](https://github.com/MikkCZ/pontoon-tools#how-to-get-involved)
 
-## [Data sources](L10n:Pontoon-Tools/Data)
-Pontoon Tools add-on uses various data to display notifications from Pontoon, or the correct l10n team information. [This page](L10n:Pontoon-Tools/Data) documents what data are needed for what features.
+## Data sources
+Pontoon Tools add-on uses various data to display notifications from Pontoon, or the correct l10n team information. [This page](Data) documents what data are needed for what features.
