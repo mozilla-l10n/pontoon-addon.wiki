@@ -3,11 +3,14 @@
 - HTML
 - CSS
 
-## Tooling
+## Tools
+The only tool you would need is [npm](https://www.npmjs.com/get-npm).
 
 ### npm scripts
 - `npm install` - installs all dependencies
+  - Run this after cloning the repository to setup your development environment.
 - `npm test` - runs linters (_eslint_ + _web-ext lint_) over the JS source code
+  - Run this command right after to ensure you are good to start, and also before creating any new commit.
 - `npm run doc` - generates JSDoc documentation from the JS source code into _./docs_ folder
 - `npm run build` - packs versions for Firefox and Chrome into _./web-ext-artifacts_ folder
 - `npm run clean` - cleans all artifacts (generated documentation or built extension packages)
