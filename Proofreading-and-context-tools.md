@@ -5,12 +5,19 @@ In Firefox (other browsers unfortunately do not allow it), you'll see small Pont
 
 ![Address bar button](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/master/src/intro/img/page-action.png)
 
+### Website context buttons
+When you spot a typo on a page, or you can think of a better wording, opening new Pontoon tabs and searching for the right string may be really tedious. With Pontoon Tools installed, just highlight the phrase and two quick actions will appear immediately.
+
+![Mozilla website context menu](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/master/src/intro/img/context-buttons.png)
+
+You can choose to search the text in Pontoon to fix it, or to report it to your team in Bugzilla. In the latter case Pontoon Tools opens the bug form pre-filled with information about the website address and the selected text you want to report.
+
+*Note: Because of security restrictions in Firefox, the buttons don't work on SUMO, AMO or Test Pilot website.*
+
 ### Website context menu
-When you spot a typo on a page, or you can think of a better wording, opening new Pontoon tabs and searching for the right string may be really tedious. With Pontoon Tools installed, just highlight the phrase, right-click it and in the context menu choose what you want to do.
+Context menu is a less visible but slightly more powerful alternative to context buttons. On a website, after selecting the text with you mouse, right-click it and in the context menu you can choose from advanced search options and reporting to Bugzilla.
 
-![Mozilla website context menu](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/master/src/intro/img/context-menu.png)
-
-You can report the string to your team in Bugzilla (a prepared template makes it easier than you may think), or find the string directly in Pontoon to fix it. For SUMO localizers, this context menu allows you to quickly find correct translations of Firefox UI texts mentioned in the articles.
+*Note: Context menus are not limited by Firefox, so they can be very helpful for SUMO localizers to quickly find correct translations of Firefox UI texts mentioned in any article.* 
 
 ### Access to localization search engines
 If you are in the end and need some advice it a term is translated correctly, left-click the toolbar button. A context menu will open, with quick access to Pontoon search, Transvision and Microsoft terminology search. There are also other sources listed, including your locale style guide, wiki page and the Cambridge Dictionary.
