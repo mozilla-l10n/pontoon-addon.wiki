@@ -6,7 +6,7 @@ With all periodically fetched HTML pages, utm_source is sent for a possibility d
 ### Notifications
 Displayed in the toolbar button popup, or using system notifications.
 - list of notifications
-  - periodical update by data in <header> from `https://pontoon.mozilla.org/notifications/`
+  - periodical update by data from `https://pontoon.mozilla.org/user-data/`
   - on the fly update by data in <header> from any Pontoon page visited
 - mark all notifications as read via AJAX call to `https://pontoon.mozilla.org/notifications/mark-all-as-read/`
 
