@@ -21,7 +21,7 @@ The only tool you would need is [npm](https://www.npmjs.com/get-npm).
 - `npm run build` is run for each tagged commit in _master_ and the artifacts uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-tools/releases)
 
 ## Architecture overview
-Pontoon Tools add-on is a standard WebExtension. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Tools source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about.
+Pontoon Tools add-on is a standard WebExtension. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Tools source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about. For the purpose of specific classes, please check the [generated code documentation](https://mikkcz.github.io/pontoon-tools/).
 
 ### WebExtension contexts
 All contexts of a WebExtension are defined in central [_manifest.json_](https://developer.mozilla.org/Add-ons/WebExtensions/manifest.json). You can image each context like a HTML website with some CSS and JS included + some extra WebExtensions API available.
