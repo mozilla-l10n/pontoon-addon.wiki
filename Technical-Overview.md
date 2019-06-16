@@ -4,21 +4,21 @@
 - CSS
 
 ## Tools
-The only tool you would need is [npm](https://www.npmjs.com/get-npm).
+To build the add-on you need to install [Yarn](https://yarnpkg.com/docs/install) first.
 
-### npm scripts
-- `npm install` - installs all dependencies
+### Yarn scripts
+- `yarn install` - installs all dependencies
   - Run this after cloning the repository to setup your development environment.
-- `npm test` - runs linters (_eslint_ + _web-ext lint_) over the JS source code
+- `yarn test` - runs linters (_eslint_ + _web-ext lint_) over the JS source code
   - Run this command right after to ensure you are good to start, and also before creating any new commit.
-- `npm run doc` - generates JSDoc documentation from the JS source code into _./docs_ folder
-- `npm run build` - packs versions for Firefox and Chrome into _./web-ext-artifacts_ folder
-- `npm run clean` - cleans all artifacts (generated documentation or built extension packages)
+- `yarn run doc` - generates JSDoc documentation from the JS source code into _./docs_ folder
+- `yarn run build` - packs versions for Firefox and Chrome into _./web-ext-artifacts_ folder
+- `yarn run clean` - cleans all artifacts (generated documentation or built extension packages)
 
 ### Travis CI
-- `npm test` is run for all PRs and each commit in _master_ branch
-- `npm run doc` is run for each commit in _master_ branch and the latest documentation [uploaded here](https://mikkcz.github.io/pontoon-tools/)
-- `npm run build` is run for each tagged commit in _master_ and the artifacts uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-tools/releases)
+- `yarn test` is run for all PRs and each commit in _master_ branch
+- `yarn run doc` is run for each commit in _master_ branch and the latest documentation [uploaded here](https://mikkcz.github.io/pontoon-tools/)
+- `yarn run build` is run for each tagged commit in _master_ and the artifacts uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-tools/releases)
 
 ## Architecture overview
 Pontoon Tools add-on is a standard WebExtension. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Tools source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about. For the purpose of specific classes, please check the [generated code documentation](https://mikkcz.github.io/pontoon-tools/).
