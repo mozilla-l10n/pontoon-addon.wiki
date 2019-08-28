@@ -11,13 +11,11 @@ To build the add-on you need to install [Yarn](https://yarnpkg.com/docs/install)
   - Run this after cloning the repository to setup your development environment, or whenever you update any dependencies.
 - `yarn test` runs linters (_eslint_ + _web-ext lint_) over the JS source code.
   - Run this command right after to ensure you are good to start, and also before creating any new commit.
-- `yarn run doc` generates JSDoc documentation from the JS source code into _./build/docs_ folder.
-- `yarn build` packs versions for Firefox and Chrome into _./build/web-ext_ folder. Also runs `yarn test` before.
-- `yarn clean` cleans all artifacts (generated documentation or built extension packages).
+- `yarn build` packs versions for Firefox and Chrome into _./build/web-ext_ folder and builds code documentation in _./build/docs_. Also runs `yarn test` before.
+- `git clean -fdX` is not a Yarn script, but cleans all extra files in the repository including _./build_, all _dist_ and all _node_modules_ folders.
 
 ### Travis CI
-- `yarn build` is run for all PRs and each commit in _master_ branch. For tagged commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-tools/releases).
-- `yarn run doc` is run for each commit in _master_ branch and the latest documentation is [uploaded here](https://mikkcz.github.io/pontoon-tools/).
+- `yarn build` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-tools/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-tools/releases).
 
 ## Architecture overview
 Pontoon Tools add-on is a standard WebExtension. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Tools source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about. For the purpose of specific classes, please check the [generated code documentation](https://mikkcz.github.io/pontoon-tools/).
