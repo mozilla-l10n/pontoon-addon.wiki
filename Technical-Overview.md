@@ -4,7 +4,7 @@
 - CSS
 
 ## Tools
-To build the add-on you need to install [Yarn](https://yarnpkg.com/docs/install) first.
+To build the add-on you need to install [Yarn](https://yarnpkg.com/docs/install) first. For building Chrome version you'll also need [jq](https://stedolan.github.io/jq/).
 
 ### Yarn scripts
 - `yarn install && yarn bootstrap` installs all dependencies.
