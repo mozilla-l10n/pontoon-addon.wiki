@@ -1,5 +1,5 @@
 ## Languages and frameworks
-- JavaScript + [Webpack](https://webpack.js.org/) + [WebExtensions API](https://developer.mozilla.org/Add-ons/WebExtensions)
+- JavaScript + [React](https://reactjs.org/) or [Webpack](https://webpack.js.org/) + [WebExtensions API](https://developer.mozilla.org/Add-ons/WebExtensions)
 - HTML
 - CSS
 
@@ -9,10 +9,10 @@ To build the add-on you need to install [Yarn](https://yarnpkg.com/docs/install)
 ### Yarn scripts
 - `yarn install && yarn bootstrap` installs all dependencies.
   - Run this after cloning the repository to setup your development environment, or whenever you update any dependencies.
-- `yarn test` runs linters (_eslint_ + _web-ext lint_) over the JS source code.
+- `yarn test` checks the code style with _eslint_ and runs tests.
   - Run this command right after to ensure you are good to start, and also before creating any new commit.
-- `yarn build` packs versions for Firefox and Chrome into _./build/web-ext_ folder and builds code documentation in _./build/docs_. Also runs `yarn test` before.
-- `git clean -fdX` is not a Yarn script, but cleans all extra files in the repository including _./build_, all _dist_ and all _node_modules_ folders.
+- `yarn build` builds all sub-modules, checks the whole extension with _web-ext lint_, packs versions for Firefox and Chrome into _./build/web-ext_ folder and builds code documentation in _./build/docs_. Also runs `yarn test` automatically.
+- `git clean -fdX` is not a Yarn script, but cleans all extra files in the repository like all _build_ artifacts (including sub-modules) or _node_modules_ folders.
 
 ### Travis CI
 - `yarn build` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-tools/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-tools/releases).
