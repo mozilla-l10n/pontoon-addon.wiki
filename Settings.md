@@ -1,7 +1,7 @@
 ## Add-on settings
 What would it be for an add-on without any options to customize its features. Pontoon Tools settings are accessible from the toolbar button context menu as mentioned above, or from the browser add-on or extensions management.
 
-![](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/master/src/packages/intro/img/settings.png)
+![](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/v3.4.10/src/packages/intro/img/settings.png)
 
 In the settings page, you'll find options to select your locale team (if not identified automatically), adjust notifications update interval or change the toolbar button behaviour.
 
