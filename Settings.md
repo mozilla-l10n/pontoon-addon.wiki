@@ -1,5 +1,5 @@
 ## Add-on settings
-What would it be for an add-on without any options to customize its features. Pontoon Tools settings are accessible from the toolbar button context menu as mentioned above, or from the browser add-on or extensions management.
+What would it be for an add-on without any options to customize its features. Pontoon Add-on settings are accessible from the toolbar button context menu as mentioned above, or from the browser add-on or extensions management.
 
 ![](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/v3.4.10/src/packages/intro/img/settings.png)
 

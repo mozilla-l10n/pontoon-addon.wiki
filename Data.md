@@ -1,4 +1,4 @@
-This page documents, what data Pontoon Tools add-on uses, what are their sources and what features need them.
+This page documents, what data Pontoon Add-on uses, what are their sources and what features need them.
 
 ## Data sources
 All URLs of periodically fetched endpoints and pages of Pontoon as well as links in the add-on UI contain `utm_source` parameter. That allows Pontoon backend to detect requests from the add-on and analytics to see the visitor's origin. ([PR #76](https://github.com/MikkCZ/pontoon-tools/pull/76))

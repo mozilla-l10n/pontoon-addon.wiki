@@ -1,4 +1,4 @@
-On Mozilla websites, like Mozilla.org, SUMO, or Firefox Test Pilot pages, Pontoon Tools also adds some contextual tools you may find very handy when proofreading or localizing Firefox support articles.
+On Mozilla websites, like Mozilla.org, SUMO, or Firefox Test Pilot pages, Pontoon Add-on also adds some contextual tools you may find very handy when proofreading or localizing Firefox support articles.
 
 ### Address bar button
 In Firefox (other browsers unfortunately do not allow it), you'll see small Pontoon icon to appear on the right side in the address bar. I gives you a quick access to the related project in Pontoon, either to its project page (dashboard) or directly into the translation view.
@@ -6,11 +6,11 @@ In Firefox (other browsers unfortunately do not allow it), you'll see small Pont
 ![Address bar button](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/v3.4.10/src/packages/intro/img/page-action.png)
 
 ### Website context buttons
-When you spot a typo on a page, or you can think of a better wording, opening new Pontoon tabs and searching for the right string may be really tedious. With Pontoon Tools installed, just highlight the phrase and two quick actions will appear immediately.
+When you spot a typo on a page, or you can think of a better wording, opening new Pontoon tabs and searching for the right string may be really tedious. With Pontoon Add-on installed, just highlight the phrase and two quick actions will appear immediately.
 
 ![Mozilla website context menu](https://raw.githubusercontent.com/MikkCZ/pontoon-tools/v3.4.10/src/packages/intro/img/context-buttons.png)
 
-You can choose to search the text in Pontoon to fix it, or to report it to your team in Bugzilla. In the latter case Pontoon Tools opens the bug form pre-filled with information about the website address and the selected text you want to report.
+You can choose to search the text in Pontoon to fix it, or to report it to your team in Bugzilla. In the latter case Pontoon Add-on opens the bug report form pre-filled with information about the website address and the selected text you want to report.
 
 *Note: Because of security restrictions in Firefox, the buttons don't work on SUMO, AMO or Test Pilot website.*
 
