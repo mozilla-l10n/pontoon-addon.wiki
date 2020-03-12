@@ -4,15 +4,20 @@
 - CSS
 
 ## Tools
-To build the add-on you need to install [Yarn](https://yarnpkg.com/docs/install) first. For building Chrome version you'll also need [jq](https://stedolan.github.io/jq/).
+To build the add-on you need to install:
+-  [Yarn](https://yarnpkg.com/docs/install)
+- [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers)
 
 ### Yarn scripts
+- `yarn clean-build` cleans all artifacts and caches and builds completely from scratch.
 - `yarn install && yarn bootstrap` installs all dependencies.
-  - Run this after cloning the repository to setup your development environment, or whenever you update any dependencies.
+  - Run this (or `yarn clean-build`) after cloning the repository to setup your development environment, or whenever you update any dependencies.
 - `yarn test` checks the code style with _eslint_ and runs tests.
   - Run this command right after to ensure you are good to start, and also before creating any new commit.
 - `yarn build` builds all sub-modules, checks the whole extension with _web-ext lint_, packs versions for Firefox and Chrome into _./build/web-ext_ folder and builds code documentation in _./build/docs_. Also runs `yarn test` automatically.
-- `git clean -fdX` is not a Yarn script, but cleans all extra files in the repository like all _build_ artifacts (including sub-modules) or _node_modules_ folders.
+- `yarn clean` cleans all _build_ artifacts.
+- `yarn clean-all` cleans all _build_ artifacts and _node_modules_ folders.
+- `git clean -fdX` is not a Yarn script, but cleans all extra files not tracked in the repository, including all _build_ artifacts and _node_modules_ folders.
 
 ### Travis CI
 - `yarn build` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-addon/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
