@@ -10,10 +10,11 @@ To build the add-on you need to install:
 
 ### Yarn scripts
 - `yarn clean-build` cleans all artifacts and caches and builds completely from scratch.
+  - Run this command after cloning the repository to setup the project and build it for the first time.
 - `yarn install && yarn bootstrap` installs all dependencies.
-  - Run this (or `yarn clean-build`) after cloning the repository to setup your development environment, or whenever you update any dependencies.
+  - Run this command whenever you update any dependencies.
 - `yarn test` checks the code style with _eslint_ and runs tests.
-  - Run this command right after to ensure you are good to start, and also before creating any new commit.
+  - Run this command (or `yarn build`) before creating any new commit.
 - `yarn build` builds all sub-modules, checks the whole extension with _web-ext lint_, packs versions for Firefox and Chrome into _./build/web-ext_ folder and builds code documentation in _./build/docs_. Also runs `yarn test` automatically.
 - `yarn clean` cleans all _build_ artifacts.
 - `yarn clean-all` cleans all _build_ artifacts and _node_modules_ folders.
