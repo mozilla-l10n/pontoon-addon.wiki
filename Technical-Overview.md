@@ -11,8 +11,8 @@ To build the add-on you need to install:
 For quick build it's enough to have Make and Docker (or Podman).
 
 ### Make scripts (for local or CI build in a container)
-- `make prepare` installs all dependencies via a container.
-- `make build_in_docker` or `make build_in_podman` downloads jq and runs `yarn build` inside a container.
+- `make prepare_in_docker`/`make prepare_in_podman` installs all dependencies via a container.
+- `make build_in_docker`/`make build_in_podman` downloads jq and runs `yarn build` inside a container.
 
 ### Yarn scripts (for development)
 - `yarn clean-build` cleans all artifacts and caches and builds completely from scratch.
@@ -26,8 +26,8 @@ For quick build it's enough to have Make and Docker (or Podman).
 - `yarn clean-all` cleans all _build_ artifacts and _node_modules_ folders.
 - `git clean -fdX` is not a Yarn script, but cleans all extra files not tracked in the repository, including all _build_ artifacts and _node_modules_ folders.
 
-### Travis CI
-- `yarn build` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-addon/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
+### GitHub Actions (CI)
+- `make build_in_docker` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-addon/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
 
 ## Architecture overview
 Pontoon Add-on uses WebExtension API. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Add-on source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about. For the purpose of specific classes, please check the [generated code documentation](https://mikkcz.github.io/pontoon-addon/).
