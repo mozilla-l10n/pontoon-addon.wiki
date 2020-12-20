@@ -5,13 +5,19 @@
 
 ## Tools
 To build the add-on you need to install:
--  [Yarn](https://yarnpkg.com/docs/install)
+- [Yarn](https://yarnpkg.com/docs/install)
 - [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers)
 
-### Yarn scripts
+For quick build it's enough to have Make and Docker (or Podman).
+
+### Make scripts (for local or CI build in a container)
+- `make prepare` installs all dependencies via a container.
+- `make build_in_docker` or `make build_in_podman` downloads jq and runs `yarn build` inside a container.
+
+### Yarn scripts (for development)
 - `yarn clean-build` cleans all artifacts and caches and builds completely from scratch.
   - Run this command after cloning the repository to setup the project and build it for the first time.
-- `yarn install && yarn bootstrap` installs all dependencies.
+- `yarn install --frozen-lockfile && yarn bootstrap` installs all dependencies.
   - Run this command whenever you update any dependencies.
 - `yarn test` checks the code style with _eslint_ and runs tests.
   - Run this command (or `yarn build`) before creating any new commit.
