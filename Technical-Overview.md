@@ -1,5 +1,5 @@
 ## Languages and frameworks
-- JavaScript + [React](https://reactjs.org/) or [Webpack](https://webpack.js.org/) + [WebExtensions API](https://developer.mozilla.org/Add-ons/WebExtensions)
+- JavaScript + [React](https://reactjs.org/) + [WebExtensions API](https://developer.mozilla.org/Add-ons/WebExtensions)
 - HTML
 - CSS
 
@@ -12,19 +12,17 @@ For quick build it's enough to have Make and Docker (or Podman).
 
 ### Make scripts (for local or CI build in a container)
 - `make prepare_in_docker`/`make prepare_in_podman` installs all dependencies via a container.
-- `make build_in_docker`/`make build_in_podman` downloads jq and runs `yarn build` inside a container.
+- `make build_in_docker`/`make build_in_podman` downloads jq and runs `yarn build` and `yarn test` inside a container.
 
 ### Yarn scripts (for development)
 - `yarn clean-build` cleans all artifacts and caches and builds completely from scratch.
   - Run this command after cloning the repository to setup the project and build it for the first time.
 - `yarn install --frozen-lockfile && yarn bootstrap` installs all dependencies.
   - Run this command whenever you update any dependencies.
-- `yarn test` checks the code style with _eslint_ and runs tests.
-  - Run this command (or `yarn build`) before creating any new commit.
-- `yarn build` builds all sub-modules, checks the whole extension with _web-ext lint_, packs versions for Firefox and Chrome into _./build/web-ext_ folder and builds code documentation in _./build/docs_. Also runs `yarn test` automatically.
-- `yarn clean` cleans all _build_ artifacts.
-- `yarn clean-all` cleans all _build_ artifacts and _node_modules_ folders.
-- `git clean -fdX` is not a Yarn script, but cleans all extra files not tracked in the repository, including all _build_ artifacts and _node_modules_ folders.
+- `yarn build` builds all sub-modules, checks the code style with _eslint_ and _web-ext lint_, packs versions for Firefox and Chrome into _./dist/web-ext_ folder and builds code documentation in _./dist/docs_.
+- `yarn test` runs tests.
+- `yarn clean` cleans all _dist_ artifacts.
+- `git clean -fdX` is not a Yarn script, but cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
 
 ### GitHub Actions (CI)
 - `make build_in_docker` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-addon/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
