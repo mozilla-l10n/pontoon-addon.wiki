@@ -5,7 +5,8 @@
 
 ## Tools
 To build the add-on you need to install:
-- [Yarn](https://yarnpkg.com/docs/install)
+- [Node.js 14](https://nodejs.org/en/download/)
+- [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install)
 - [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers)
 
 For quick build it's enough to have Make and Docker (or Podman).
