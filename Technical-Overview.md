@@ -4,26 +4,27 @@
 - CSS
 
 ## Tools
-To build the add-on you need to install:
-- [Node.js 14](https://nodejs.org/en/download/)
-- [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install)
-- [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers)
 
-For quick build it's enough to have Make and Docker (or Podman).
+### Building in a container with Make
+To build the add-on in a container, have Make and [Docker](https://docs.docker.com/get-docker/)/[Podman](https://podman.io/) installed locally.
+- `make prepare_in_docker`/`make prepare_in_podman` re-installs all dependencies in a container.
+  - Run this command whenever you update any dependencies, or after first clone.
+- `make build_in_docker`/`make build_in_podman` builds the add-on and runs all tests inside a container.
+  - Run to build the add-on and verify all CI.
 
-### Make scripts (for local or CI build in a container)
-- `make prepare_in_docker`/`make prepare_in_podman` installs all dependencies via a container.
-- `make build_in_docker`/`make build_in_podman` downloads jq and runs `yarn build` and `yarn test` inside a container.
-
-### Yarn scripts (for development)
-- `yarn clean-build` cleans all artifacts and caches and builds completely from scratch.
-  - Run this command after cloning the repository to setup the project and build it for the first time.
-- `yarn install --frozen-lockfile && yarn bootstrap` installs all dependencies.
-  - Run this command whenever you update any dependencies.
-- `yarn build` builds all sub-modules, checks the code style with _eslint_ and _web-ext lint_, packs versions for Firefox and Chrome into _./dist/web-ext_ folder and builds code documentation in _./dist/docs_.
+### Building locally with Yarn
+To build the add-on directly on your machine, install [Node.js 14](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and optionally Make.
+- `make prepare`/`yarn clean-install` re-installs all dependencies.
+  - Run this command whenever you update any dependencies, or after first clone.
+- `make build`/`yarn build && yarn test` builds the add-on and runs all tests.
+  - Run to build the add-on and verify all CI.
+- `yarn build` builds the add-on into _./dist/web-ext_ folder, runs code style checks and generates code documentation in _./dist/docs_.
 - `yarn test` runs tests.
-- `yarn clean` cleans all _dist_ artifacts.
-- `git clean -fdX` is not a Yarn script, but cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
+
+#### For extreme cases
+- `yarn clean-build` = `yarn clean-install` + `yarn build`
+  - Run this command to re-install all dependencies and build the add-on completely from scratch. Helpful if you suspect your project setup is broken.
+- `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
 
 ### GitHub Actions (CI)
 - `make build_in_docker` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-addon/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
@@ -34,7 +35,7 @@ Pontoon Add-on uses WebExtension API. The general anatomy of WebExtensions is be
 ### WebExtension contexts
 All contexts of a WebExtension are defined in central [_manifest.json_](https://developer.mozilla.org/Add-ons/WebExtensions/manifest.json). You can imagine each context like a HTML website with some CSS and JS included + some extra WebExtensions API available. Some of the contexts have dedicated *nested* packages using Yarn workspaces, Lerna and built using webpack. In the future this separation should help when introducing React.
 #### Background page
-- Scripts in the **background page** run the whole time Firefox is open and the extension is installed and enabled. Registration of elements that are direct part of the browser UI (toolbar button, address bar button) or data updates are happening here.
+- Scripts in the **background page** run the whole time Firefox is open and the add-on is installed and enabled. Registration of elements that are direct part of the browser UI (toolbar button, address bar button) or data updates are happening here.
 - The code is placed in _src/packages/background_ and some also in _src/packages/commons_.
 #### Browser action
 - **Browser action** is the popup, that opens when you click the toolbar button. All scripts live only when the popup is opened. Closing it is like closing a tab with a regular website - all scripts are terminated.
