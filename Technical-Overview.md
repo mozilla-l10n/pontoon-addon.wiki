@@ -11,6 +11,8 @@ To build the add-on in a container, have Make and [Docker](https://docs.docker.c
   - Run this command whenever you update any dependencies, or after first clone.
 - `make build_in_docker`/`make build_in_podman` builds the add-on and runs all tests inside a container.
   - Run to build the add-on and verify all CI.
+- `make watch_in_docker`/`make watch_in_podman` re-builds the add-on source code every time it changes.
+  - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
 ### Building locally with Yarn
 To build the add-on directly on your machine, install [Node.js 14](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and optionally Make.
@@ -19,6 +21,8 @@ To build the add-on directly on your machine, install [Node.js 14](https://nodej
 - `make build`/`yarn build && yarn test` builds the add-on and runs all tests.
   - Run to build the add-on and verify all CI.
 - `yarn build` builds the add-on into _./dist/web-ext_ folder, runs code style checks and generates code documentation in _./dist/docs_.
+- `make watch`/`yarn watch` re-builds the add-on source code every time it changes.
+  - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 - `yarn test` runs tests.
 
 #### For extreme cases
