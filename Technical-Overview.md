@@ -6,12 +6,12 @@
 ## Tools
 
 ### Building in a container with Make
-To build the add-on in a container, have Make and [Docker](https://docs.docker.com/get-docker/)/[Podman](https://podman.io/) installed locally.
-- `make prepare_in_docker`/`make prepare_in_podman` re-installs all dependencies in a container.
+To build the add-on in a container, have Make and [Docker](https://docs.docker.com/get-docker/) (suffix `_in_docker`) or [Podman](https://podman.io/) (suffix `_in_podman`) installed locally.
+- `make prepare[suffix]` (e.g. `make prepare_in_docker`) re-installs all dependencies in a container.
   - Run this command whenever you update any dependencies, or after first clone.
-- `make build_in_docker`/`make build_in_podman` builds the add-on and runs all tests inside a container.
+- `make build[suffix]` builds the add-on and runs all tests inside a container.
   - Run to build the add-on and verify all CI.
-- `make watch_in_docker`/`make watch_in_podman` re-builds the add-on source code every time it changes.
+- `make watch[suffix]` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
 ### Building locally with Yarn
