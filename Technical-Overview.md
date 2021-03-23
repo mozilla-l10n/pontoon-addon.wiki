@@ -1,5 +1,5 @@
 ## Languages and frameworks
-- JavaScript + [React](https://reactjs.org/) + [WebExtensions API](https://developer.mozilla.org/Add-ons/WebExtensions)
+- TypeScript/JavaScript + [React](https://reactjs.org/) + [WebExtensions API](https://developer.mozilla.org/Add-ons/WebExtensions)
 - HTML
 - CSS
 
@@ -20,7 +20,7 @@ To build the add-on directly on your machine, install [Node.js 14](https://nodej
   - Run this command whenever you update any dependencies, or after first clone.
 - `make build`/`yarn build && yarn test` builds the add-on and runs all tests.
   - Run to build the add-on and verify all CI.
-- `yarn build` builds the add-on into _./dist/web-ext_ folder, runs code style checks and generates code documentation in _./dist/docs_.
+- `yarn build` builds the add-on into _./dist/web-ext_ folder and runs code style checks.
 - `make watch`/`yarn watch` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 - `yarn test` runs tests.
@@ -31,10 +31,10 @@ To build the add-on directly on your machine, install [Node.js 14](https://nodej
 - `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
 
 ### GitHub Actions (CI)
-- `make build_in_docker` is run for all PRs and also for each commit in _master_ branch from which the code documentation is uploaded to [GitHub pages](https://mikkcz.github.io/pontoon-addon/). For tagged (release) commits in _master_ some artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
+- `make build_in_docker` is run for all PRs and also in the default repository branch. For tagged (release) commits artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
 
 ## Architecture overview
-Pontoon Add-on uses WebExtension API. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Add-on source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about. For the purpose of specific classes, please check the [generated code documentation](https://mikkcz.github.io/pontoon-addon/).
+Pontoon Add-on uses WebExtension API. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Add-on source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about.
 
 ### WebExtension contexts
 All contexts of a WebExtension are defined in central [_manifest.json_](https://developer.mozilla.org/Add-ons/WebExtensions/manifest.json). You can imagine each context like a HTML website with some CSS and JS included + some extra WebExtensions API available. Some of the contexts have dedicated *nested* packages using Yarn workspaces, Lerna and built using webpack. In the future this separation should help when introducing React.
