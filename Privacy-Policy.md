@@ -11,7 +11,7 @@ Pontoon Add-on communicates with the selected Pontoon server (default is pontoon
 When communicating with the selected Pontoon server, Pontoon Add-on adds `utm_source` parameter to the URL addresses, with a generic value common to all users to distinguish the automatically generated traffic.
 
 Apart from the selected Pontoon server, Pontoon Add-on downloads data from the following servers in non-identifiable manner:
-- l10n.mozilla-community.org
+- flod.org
 
 More detailed information about the data downloaded by Pontoon Add-on can be found on the [Data sources](Data) page. You are also welcome to read the [terms and policies](https://pontoon.mozilla.org/terms/) of the default Pontoon server.
 
