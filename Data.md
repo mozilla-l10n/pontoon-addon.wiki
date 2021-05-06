@@ -13,7 +13,7 @@ Displayed in the toolbar button popup, or using system notifications.
 ### Teams information
 Displayed in the toolbar button popup, or used for reporting l10n bugs on Mozilla websites.
 - latest team activity persed from HTML of `https://pontoon.mozilla.org/teams/`
-- list of Bugzilla components `https://l10n.mozilla-community.org/mozilla-l10n-query/?bugzilla=product`
+- list of Bugzilla components `https://flod.org/mozilla-l10n-query/?bugzilla=product`
 
 ### Projects information
 Used to display correct project name in the context menu or page action menu on Mozilla websites.
