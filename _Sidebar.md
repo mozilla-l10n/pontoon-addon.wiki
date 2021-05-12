@@ -7,4 +7,5 @@
   * [Settings](Settings)
 * For developers
   * [Overview](Technical-Overview)
+  * [How to release](How-to-release)
   * [Data sources](Data)
