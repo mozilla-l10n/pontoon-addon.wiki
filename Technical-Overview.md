@@ -9,21 +9,24 @@
 To build the add-on in a container, have Make and [Docker](https://docs.docker.com/get-docker/) (suffix `_in_docker`) or [Podman](https://podman.io/) (suffix `_in_podman`) installed locally.
 - `make prepare[suffix]` (e.g. `make prepare_in_docker`) re-installs all dependencies in a container.
   - Run this command whenever you update any dependencies, or after first clone.
-- `make build[suffix]` builds the add-on and runs all tests inside a container.
-  - Run to build the add-on and verify all CI.
+- `make build[suffix]` builds the add-on inside a container.
+  - Run to build the add-on.
+- `make test[suffix]` runs all tests inside a container.
+  - Run to verify CI.
 - `make watch[suffix]` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
 ### Building locally with Yarn
-To build the add-on directly on your machine, install [Node.js 14](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and optionally Make.
+To build the add-on directly on your machine, install [Node.js 16](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and optionally Make.
 - `make prepare`/`yarn clean-install` re-installs all dependencies.
   - Run this command whenever you update any dependencies, or after first clone.
-- `make build`/`yarn build && yarn test` builds the add-on and runs all tests.
   - Run to build the add-on and verify all CI.
-- `yarn build` builds the add-on into _./dist/web-ext_ folder and runs code style checks.
+- `make build`/`yarn build` builds the add-on into _./dist/web-ext_ folder and runs code style checks.
+  - Run to build the add-on.
+- `make test`/`yarn test` runs all tests.
+  - Run to verify CI.
 - `make watch`/`yarn watch` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
-- `yarn test` runs tests.
 
 #### For extreme cases
 - `yarn clean-build` = `yarn clean-install` + `yarn build`
@@ -31,7 +34,7 @@ To build the add-on directly on your machine, install [Node.js 14](https://nodej
 - `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
 
 ### GitHub Actions (CI)
-- `make build_in_docker` is run for all PRs and also in the default repository branch. For tagged (release) commits artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
+- `make build_in_docker && make test_in_docker` is run for all PRs and also in the default repository branch. For tagged (release) commits artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
 
 ## Architecture overview
 Pontoon Add-on uses WebExtension API. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Add-on source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in. The top-level files and their header comments should give you and overview, what is each folder about.
