@@ -7,7 +7,9 @@
 
 ### Building in a container with Make
 To build the add-on in a container, have Make and [Docker](https://docs.docker.com/get-docker/) (suffix `_in_docker`) or [Podman](https://podman.io/) (suffix `_in_podman`) installed locally.
-- `make prepare[suffix]` (e.g. `make prepare_in_docker`) re-installs all dependencies in a container.
+- `make all[suffix]` (e.g. `make all_in_docker`) re-installs all dependencies, runs all tests and builds the add-on, all in a container.
+  - Run this command the first time you clone this project, or when you suspect the project got broken.
+- `make prepare[suffix]` re-installs all dependencies in a container.
   - Run this command whenever you update any dependencies, or after first clone.
 - `make build[suffix]` builds the add-on inside a container.
   - Run to build the add-on.
@@ -16,21 +18,21 @@ To build the add-on in a container, have Make and [Docker](https://docs.docker.c
 - `make watch[suffix]` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
-### Building locally with Yarn
-To build the add-on directly on your machine, install [Node.js 16](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and optionally Make.
-- `make prepare`/`yarn clean-install` re-installs all dependencies.
+### Building locally
+To build the add-on directly on your machine, install [Node.js 16](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and Make.
+- `make`/`make all` re-installs all dependencies, runs all tests and builds the add-on.
+  - Run this command the first time you clone this project, or when you suspect the project got broken.
+- `make prepare` re-installs all dependencies.
   - Run this command whenever you update any dependencies, or after first clone.
   - Run to build the add-on and verify all CI.
-- `make build`/`yarn build` builds the add-on into _./dist/web-ext_ folder and runs code style checks.
+- `make build` builds the add-on into _./dist/web-ext_ folder and runs code style checks.
   - Run to build the add-on.
-- `make test`/`yarn test` runs all tests.
+- `make test` runs all tests.
   - Run to verify CI.
-- `make watch`/`yarn watch` re-builds the add-on source code every time it changes.
+- `make watch` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
 #### For extreme cases
-- `yarn clean-build` = `yarn clean-install` + `yarn build`
-  - Run this command to re-install all dependencies and build the add-on completely from scratch. Helpful if you suspect your project setup is broken.
 - `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
 
 ### GitHub Actions (CI)
