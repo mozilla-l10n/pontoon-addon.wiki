@@ -5,7 +5,7 @@
 
 ## Tools
 
-### Building in a container with Make
+### Building in a container
 To build the add-on in a container, have Make and [Docker](https://docs.docker.com/get-docker/) (suffix `_in_docker`) or [Podman](https://podman.io/) (suffix `_in_podman`) installed locally.
 - `make all[suffix]` (e.g. `make all_in_docker`) re-installs all dependencies, runs all tests and builds the add-on, all in a container.
   - Run this command the first time you clone this project, or when you suspect the project got broken.
