@@ -19,7 +19,7 @@ To build the add-on in a container, have Make and [Docker](https://docs.docker.c
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
 ### Building locally
-To build the add-on directly on your machine, install [Node.js 16](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install), [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers) and Make.
+To build the add-on directly on your machine, install Make, [Node.js 16](https://nodejs.org/en/download/), [Yarn 1.22](https://classic.yarnpkg.com/en/docs/install) and [jq](https://stedolan.github.io/jq/) (to package for Chromium based browsers).
 - `make`/`make all` re-installs all dependencies, runs all tests and builds the add-on.
   - Run this command the first time you clone this project, or when you suspect the project got broken.
 - `make prepare` re-installs all dependencies.
@@ -31,6 +31,8 @@ To build the add-on directly on your machine, install [Node.js 16](https://nodej
   - Run to verify CI.
 - `make watch` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
+
+For building on Windows machines or anywhere you don't necessary have Make, there are equivalent `yarn` commands (except for `all`).
 
 #### For extreme cases
 - `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
