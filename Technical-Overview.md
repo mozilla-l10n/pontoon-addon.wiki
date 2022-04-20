@@ -32,7 +32,7 @@ To build the add-on directly on your machine, install Make, [Node.js 16](https:/
 - `make watch` re-builds the add-on source code every time it changes.
   - Use for development. In Firefox about:debugging, load the add-on by selecting `src/manifest.json`.
 
-For building on Windows machines or anywhere you don't necessary have Make, there are equivalent `yarn` commands (except for `all`).
+For building on Windows machines or anywhere you don't necessary have Make, there are equivalent `yarn` commands.
 
 #### For extreme cases
 - `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
