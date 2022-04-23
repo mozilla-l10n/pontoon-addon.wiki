@@ -4,7 +4,7 @@ The release of Pontoon Add-on is semi-automated. There is a [GitHub Action](http
 
 These are all the steps you need to follow for a new release:
 
-1. In the main branch, update the `"version"` field in [`package.json`](https://github.com/MikkCZ/pontoon-addon/blob/master/src/package.json). Increase the patch version for bug fixes and small changes, minor version for new features and major version for big changes potentially affecting the existing functionality.
+1. In the main branch, update the `"version"` field in [`package.json`](https://github.com/MikkCZ/pontoon-addon/blob/master/package.json). Increase the patch version for bug fixes and small changes, minor version for new features and major version for big changes potentially affecting the existing functionality.
     - NOTE: If you increase the major version, after upgrade the Pontoon Add-on tour will open. Ensure are resources there are up to date with the newly added features.
 1. Commit the version change alone.
     ```bash
