@@ -21,13 +21,13 @@ These are all the steps you need to follow for a new release:
     git push && git push --tags
     ```
 1. Now wait for the build to finish and three artifacts to appear for the new release in [GitHub releases](https://github.com/MikkCZ/pontoon-addon/releases) list.
-    - `pontoon_add-on-vX.Y.Z-chrome.zip`
-    - `pontoon_add-on-vX.Y.Z-mozilla.zip`
-    - `privacy-policy-vX.Y.Z.html`
+    - `pontoon_add-on-X.Y.Z-chromium.zip`
+    - `pontoon_add-on-X.Y.Z-mozilla.zip`
+    - `privacy-policy-X.Y.Z.html`
 
     There will also be the source codes in ZIP and TAR.GZ archives, which are interchangeable.
 1. Use the artifacts for upload to the respective stores.
-    - *AMO (addons.mozilla.org)*: Follow [this link](https://addons.mozilla.org/developers/addon/pontoon-tools/versions) to upload `pontoon_add-on-vX.Y.Z-mozilla.zip` as the newly released extension. In a later step you will be asked to provide an archive with the source codes as well. If the privacy policy has been updated, copy the content of `privacy-policy-vX.Y.Z.html` to the [following page](https://addons.mozilla.org/developers/addon/pontoon-tools/ownership).
-    - *CWS (Chrome Web Store)*: In the developer dashboard, open Pontoon Add-on and from the package section upload `pontoon_add-on-vX.Y.Z-chrome.zip` as the newly released extension. Then submit the extension for review.
+    - *AMO (addons.mozilla.org)*: Follow [this link](https://addons.mozilla.org/developers/addon/pontoon-tools/versions) to upload `pontoon_add-on-X.Y.Z-mozilla.zip` as the newly released extension. In a later step you will be asked to provide an archive with the source codes as well. If the privacy policy has been updated, copy the content of `privacy-policy-X.Y.Z.html` to the [following page](https://addons.mozilla.org/developers/addon/pontoon-tools/ownership).
+    - *CWS (Chrome Web Store)*: In the developer dashboard, open Pontoon Add-on and from the package section upload `pontoon_add-on-X.Y.Z-chromium.zip` as the newly released extension. Then submit the extension for review.
         - NOTE: When the package is submitted to CWS to be reviewed and published, no new version can be submitted until the previous either passed or failed the review.
 1. Expect an email from AMO/CWS with results of the review. It can take from hours to days.
