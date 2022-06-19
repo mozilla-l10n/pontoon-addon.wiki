@@ -1,33 +1,30 @@
 ## How to release a new version of Pontoon Add-on
 
-The release of Pontoon Add-on is semi-automated. There is a [GitHub Action](https://github.com/MikkCZ/pontoon-addon/actions/workflows/build.yml) triggered for each push/merge. It compiles the code, runs tests and prepares all packages and files. For pushed tag, it also creates a new [GitHub Release](https://github.com/MikkCZ/pontoon-addon/releases) with the artifacts for respective extension stores.
+The release of Pontoon Add-on is semi-automated, and here are all the steps you need to follow for a new release:
 
-These are all the steps you need to follow for a new release:
+1. Run the [Release workflow](https://github.com/MikkCZ/pontoon-addon/actions/workflows/release.yml).
 
-1. In the main branch, update the `"version"` field in [`package.json`](https://github.com/MikkCZ/pontoon-addon/blob/master/package.json). Increase the patch version for bug fixes and small changes, minor version for new features and major version for big changes potentially affecting the existing functionality.
-    - NOTE: If you increase the major version, after upgrade the Pontoon Add-on tour will open. Ensure are resources there are up to date with the newly added features.
-1. Commit the version change alone.
-    ```bash
-    git add package.json
-    git commit -m "Bump to vX.Y.Z"
-    ```
-    The message may vary, but should be clear that it's a new version release.
-1. Create a git tag with the same version.
-    ```bash
-    git tag vX.Y.Z
-    ```
-1. Push both the commit and the tag.
-    ```bash
-    git push && git push --tags
-    ```
-1. Now wait for the build to finish and three artifacts to appear for the new release in [GitHub releases](https://github.com/MikkCZ/pontoon-addon/releases) list.
-    - `pontoon_add-on-X.Y.Z-chromium.zip`
-    - `pontoon_add-on-X.Y.Z-mozilla.zip`
-    - `privacy-policy-X.Y.Z.html`
+    Select to bump the _patch_ version component for bug fixes and small changes, _minor_ version for new features, and _major_ version for big changes potentially affecting the existing functionality.
 
-    There will also be the source codes in ZIP and TAR.GZ archives, which are interchangeable.
-1. Use the artifacts for upload to the respective stores.
-    - *AMO (addons.mozilla.org)*: Follow [this link](https://addons.mozilla.org/developers/addon/pontoon-tools/versions) to upload `pontoon_add-on-X.Y.Z-mozilla.zip` as the newly released extension. In a later step you will be asked to provide an archive with the source codes as well. If the privacy policy has been updated, copy the content of `privacy-policy-X.Y.Z.html` to the [following page](https://addons.mozilla.org/developers/addon/pontoon-tools/ownership).
-    - *CWS (Chrome Web Store)*: In the developer dashboard, open Pontoon Add-on and from the package section upload `pontoon_add-on-X.Y.Z-chromium.zip` as the newly released extension. Then submit the extension for review.
-        - NOTE: When the package is submitted to CWS to be reviewed and published, no new version can be submitted until the previous either passed or failed the review.
+    If you increase the _major_ version, after upgrade the Pontoon Add-on tour will open for all users. For _major_ version updates, always make sure that all resources in the Pontoon Add-on tour are up to date with the newly added features.
+
+1. When the job successfully finishes, open the [GitHub release](https://github.com/MikkCZ/pontoon-addon/releases) that it created.
+
+1. Upload the assets from the release to the respective stores:
+    - *AMO (addons.mozilla.org)*: Upload `pontoon_add-on-X.Y.Z-mozilla.zip` [here as a new version](https://addons.mozilla.org/developers/addon/pontoon-tools/versions). In a later step also upload the source codes (the ZIP and TAR.GZ archives are interchangeable). If the privacy policy was updated, copy the content of `privacy-policy-X.Y.Z.html` to the [following page](https://addons.mozilla.org/developers/addon/pontoon-tools/ownership) as well.
+    - *CWS (Chrome Web Store)*: In the developer dashboard, open Pontoon Add-on and upload `pontoon_add-on-X.Y.Z-chromium.zip` to the package section. Then submit the extension for review.
+        - NOTE: When the package is submitted to CWS to be reviewed and published, no new versions can be submitted until the previous either passed or failed the review.
+
 1. Expect an email from AMO/CWS with results of the review. It can take from hours to days.
+
+## Details about the process
+
+### What does the Release workflow do
+
+When you run the workflow, the running job will:
+
+  - verify it runs against the repository default branch
+    - NOTE: This automated release is only intended from the default branch. If you attempt it from any other branch, there is a check in the workflow to prevent it from running.
+  - create a new commit in the repository updating the version, and a corresponding tag
+  - build and test the add-on
+  - create a GitHub release with packaged add-on files
