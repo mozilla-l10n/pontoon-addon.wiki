@@ -1,6 +1,6 @@
 ## System requirements for developers
 - Linux (macOS and WSL should also work)
-- [Node.js 16](https://nodejs.org/), or [Podman](https://podman.io/)/[Docker](https://docs.docker.com/get-docker/)
+- [Node.js](https://nodejs.org/) (see the `engines` section in [`package.json`](https://github.com/MikkCZ/pontoon-addon/blob/master/package.json) for the exact version), **or** [Podman](https://podman.io/)/[Docker](https://docs.docker.com/get-docker/)
 - Make (optional, but highly recommended)
 
 The add-on itself is of course platform independent and is available to [[all browser listed here|Installation]].
