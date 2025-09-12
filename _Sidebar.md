@@ -1,6 +1,6 @@
 * [[Home]]
 * For users
-  * [Privacy Policy](https://github.com/MikkCZ/pontoon-addon/blob/master/PRIVACY.md)
+  * [Privacy Policy](https://github.com/mozilla-l10n/pontoon-addon/blob/master/PRIVACY.md)
   * [[Installation]]
   * [[Notifications]]
   * [[Proofreading and context tools|Proofreading-and-context-tools]]

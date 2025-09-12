@@ -3,12 +3,12 @@ On Mozilla websites, like Mozilla.org, SUMO, or Firefox Test Pilot pages, Pontoo
 ### Address bar button
 In Firefox (other browsers unfortunately do not allow it), you'll see small Pontoon icon to appear on the right side in the address bar. I gives you a quick access to the related project in Pontoon, either to its project page (dashboard) or directly into the translation view.
 
-![Address bar button](https://raw.githubusercontent.com/MikkCZ/pontoon-addon/v3.4.10/src/packages/intro/img/page-action.png)
+![Address bar button](https://raw.githubusercontent.com/mozilla-l10n/pontoon-addon/v4.13.1/src/assets/img/address-bar.png)
 
 ### Website context buttons
 When you spot a typo on a page, or you can think of a better wording, opening new Pontoon tabs and searching for the right string may be really tedious. With Pontoon Add-on installed, just highlight the phrase and two quick actions will appear immediately.
 
-![Mozilla website context menu](https://raw.githubusercontent.com/MikkCZ/pontoon-addon/v3.4.10/src/packages/intro/img/context-buttons.png)
+![Mozilla website context menu](https://raw.githubusercontent.com/mozilla-l10n/pontoon-addon/v4.13.1/src/assets/img/context-buttons.png)
 
 You can choose to search the text in Pontoon to fix it, or to report it to your team in Bugzilla. In the latter case Pontoon Add-on opens the bug report form pre-filled with information about the website address and the selected text you want to report.
 

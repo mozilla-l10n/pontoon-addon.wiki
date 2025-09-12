@@ -3,4 +3,4 @@ Pontoon Add-on integrates Pontoon into Firefox or Chromium based browsers. The a
 If you are curious user or potential code contributor, seeking for usage tips, hidden features or technical details, check the right sidebar for the pages you are interested in.
 
 ### Feature request or feedback
-There are always some new features and improvements being prepared for Pontoon Add-on. If you have a suggestion for new feature, or comments or questions for the existing ones, feel free to [file your request](https://github.com/MikkCZ/pontoon-addon/issues) or [open a topic on Mozilla Discourse](https://discourse.mozilla.org/c/pontoon).
+There are always some new features and improvements being prepared for Pontoon Add-on. If you have a suggestion for new feature, or comments or questions for the existing ones, feel free to [file your request](https://github.com/mozilla-l10n/pontoon-addon/issues) or [open a topic on Mozilla Discourse](https://discourse.mozilla.org/c/pontoon).

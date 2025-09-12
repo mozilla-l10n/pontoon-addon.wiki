@@ -1,1 +1,1 @@
-The privacy policy has been moved to https://github.com/MikkCZ/pontoon-addon/blob/master/PRIVACY.md.
+The privacy policy has been moved to https://github.com/mozilla-l10n/pontoon-addon/blob/master/PRIVACY.md.

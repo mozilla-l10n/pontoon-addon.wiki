@@ -1,6 +1,6 @@
 ## System requirements for developers
 - Linux (macOS and WSL should also work)
-- [Node.js](https://nodejs.org/) (see the `engines` section in [`package.json`](https://github.com/MikkCZ/pontoon-addon/blob/master/package.json) for the exact version), **or** [Podman](https://podman.io/)/[Docker](https://docs.docker.com/get-docker/)
+- [Node.js](https://nodejs.org/) (see the `engines` section in [`package.json`](https://github.com/mozilla-l10n/pontoon-addon/blob/master/package.json) for the exact version), **or** [Podman](https://podman.io/)/[Docker](https://docs.docker.com/get-docker/)
 - Make (optional, but highly recommended)
 
 The add-on itself is of course platform independent and is available to [[all browser listed here|Installation]].
@@ -31,7 +31,7 @@ Without Make, there are equivalent `npm run` commands, except for `make all`.
 - `git clean -fdX` cleans all extra files not tracked in the repository, including all _dist_ artifacts and _node_modules_ folders.
 
 ### GitHub Actions (CI)
-- `make build_in_container && make test_in_container` is run for all PRs and also in the default repository branch. For tagged (release) commits artifacts are also uploaded to [GitHub Releases](https://github.com/MikkCZ/pontoon-addon/releases).
+- `make build_in_container && make test_in_container` is run for all PRs and also in the default repository branch. For tagged (release) commits artifacts are also uploaded to [GitHub Releases](https://github.com/mozilla-l10n/pontoon-addon/releases).
 
 ## Architecture overview
 Pontoon Add-on uses WebExtension API. The general anatomy of WebExtensions is best [described on MDN](https://developer.mozilla.org/Add-ons/WebExtensions/Anatomy_of_a_WebExtension). In the Pontoon Add-on source code, individual files (and JavaScript classes) are organized into subfolders based on the related feature and context they run in.
